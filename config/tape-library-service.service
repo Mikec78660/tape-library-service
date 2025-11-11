@@ -1,0 +1,35 @@
+[Unit]
+Description=Tape Library Service - FUSE Filesystem for Tape Library Management
+Documentation=https://github.com/your-repo/tape-library-service
+After=network.target local-fs.target
+Wants=local-fs.target
+
+[Service]
+Type=simple
+User=tape-service
+Group=tape-service
+ExecStart=/usr/local/bin/tape_library_service.py /mnt/tape_library --config /etc/tape_library_service.yaml --foreground
+ExecStop=/bin/kill -TERM $MAINPID
+Restart=always
+RestartSec=10
+
+# Security settings
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/tape_service /var/cache/tape_service /var/log /mnt/tape_library
+
+# Resource limits
+LimitNOFILE=65536
+LimitNPROC=4096
+
+# Environment
+Environment=PYTHONPATH=/usr/local/lib/python3.11/site-packages
+Environment=PYTHONUNBUFFERED=1
+
+# Working directory
+WorkingDirectory=/var/lib/tape_service
+
+[Install]
+WantedBy=multi-user.target

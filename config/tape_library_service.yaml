@@ -1,0 +1,96 @@
+# Tape Library Service Configuration File
+# This file contains all configuration options for the service
+
+# Tape Library Hardware Configuration
+tape_library:
+  # MSL4048 library device (SCSI generic device)
+  library_device: "/dev/sg4"
+  
+  # HP LTO5 tape drive device
+  tape_drive: "/dev/st0"
+  
+  # Library and drive type for compatibility
+  library_type: "MSL4048"
+  drive_type: "LTO5"
+  
+  # Maximum concurrent tape operations
+  max_concurrent_operations: 2
+  
+  # Operation timeout in seconds
+  timeout_seconds: 300
+
+# Cache Configuration
+cache:
+  # Main cache directory
+  directory: "/var/cache/tape_service"
+  
+  # Maximum cache size in GB
+  max_size_gb: 100
+  
+  # Cache cleanup interval in hours
+  cleanup_interval_hours: 24
+  
+  # Temporary directory for file operations
+  temp_directory: "/tmp/tape_service"
+  
+  # Delay before writing files to tape (in minutes)
+  write_delay_minutes: 10
+  
+  # Maximum concurrent background transfers
+  max_concurrent_transfers: 3
+
+# Database Configuration
+database:
+  # Database type: sqlite or postgresql
+  type: "sqlite"
+  
+  # SQLite database path
+  path: "/var/lib/tape_service/metadata.db"
+  
+  # PostgreSQL configuration (if using PostgreSQL)
+  host: "localhost"
+  port: 5432
+  username: "tape_service"
+  password: "password"
+  database: "tape_library"
+  
+  # Connection pool settings
+  pool_size: 10
+  max_overflow: 20
+
+# Operations Configuration
+operations:
+  # Write delay before files are written to tape (in minutes)
+  write_delay_minutes: 10
+  
+  # Defragmentation threshold (percentage of deleted files)
+  defragment_threshold_percent: 20
+  
+  # Maximum concurrent file transfers
+  max_concurrent_transfers: 3
+  
+  # Tape formatting timeout (in minutes)
+  tape_format_timeout_minutes: 120
+  
+  # Background scan interval (in hours)
+  background_scan_interval_hours: 6
+
+# Logging Configuration
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: "INFO"
+  
+  # Log file path
+  file: "/var/log/tape_service.log"
+  
+  # Maximum log file size in MB
+  max_size_mb: 100
+  
+  # Number of backup log files to keep
+  backup_count: 5
+  
+  # Log message format
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+  # Enable console logging
+  console: true

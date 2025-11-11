@@ -1,0 +1,24 @@
+# Core Dependencies
+fusepy==4.0.0
+PyYAML==6.0.1
+sqlalchemy==2.0.23
+alembic==1.13.1
+
+# Database
+psycopg2-binary==2.9.9  # For PostgreSQL support
+sqlite3  # Built into Python
+
+# System Integration
+psutil==5.9.6
+python-daemon==3.0.1
+
+# Utilities
+click==8.1.7
+rich==13.7.0
+structlog==23.2.0
+
+# Development
+pytest==7.4.3
+pytest-cov==4.1.0
+black==23.11.0
+flake8==6.1.0
